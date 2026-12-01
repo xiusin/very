@@ -1,3 +1,5 @@
+
+
 # very [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/xiusin/very)
 
 Express inspired web framework written in V with `net.http.server` module. 
@@ -222,6 +224,8 @@ fn main() {
 	app.on('ServerStart', fn (e very.event.Event) ! {
 		println('Server started!')
 	})
+	app.mount[DemoController]()
+	app.statics('/', 'examples', 'example.html')
 
 	app.get('/hello/*name', fn (mut ctx very.Context) ! {
 		ctx.html('<h1>Hello, ${ctx.param('name')}!</h1>')
